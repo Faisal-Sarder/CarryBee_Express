@@ -31,19 +31,48 @@ psql -d carrybee_assessment -v ON_ERROR_STOP=1 -f assessment.sql
 SQL_Results/ contains the full Q4, Q5 and Q6 results from PostgreSQL. Q5 return ratios are fractions. Q6 SLA values t and f mean true and false. The PDF includes the same result tables in its appendix.
 
 RUN THE LOCAL DASHBOARD
-Prerequisite: Python 3. No additional Python packages are required.
+Install Python 3 first. No additional Python packages are required.
 
-Mac (Terminal)
-cd "/Users/YOUR_NAME/Downloads/CarryBee Express/CarryBee_Final_Submission/dashboard-source"
+OPTION 1 — VS CODE
+Open the extracted CarryBee_Express project folder in VS Code using File > Open Folder.
+Choose Terminal > New Terminal. The terminal normally opens in the project folder.
+Run the following commands in that terminal.
+
+Mac
+cd dashboard-source
 python3 server.py
 
 Windows (PowerShell)
-cd "C:\Users\YOUR_NAME\Downloads\CarryBee Express\CarryBee_Final_Submission\dashboard-source"
+cd dashboard-source
 py -3 server.py
 
-Replace YOUR_NAME with your computer's username and adjust the path if the folder is elsewhere.
+OPTION 2 — TERMINAL WITHOUT VS CODE
+Open a terminal in the extracted project folder, then use the commands above.
+
+Windows
+In File Explorer, open the CarryBee_Express project folder. Click the address bar,
+type powershell and press Enter. Then run
+cd dashboard-source
+py -3 server.py
+
+Mac
+Open Terminal. Type cd followed by a space, then drag the dashboard-source folder
+from Finder into Terminal. Press Enter, then run
+python3 server.py
+
+If you prefer to type the path yourself, replace the example with your own
+extracted folder path and run the appropriate command after changing folders.
+
+Mac
+cd "/path/to/CarryBee_Express/dashboard-source"
+python3 server.py
+
+Windows (PowerShell)
+cd "C:\path\to\CarryBee_Express\dashboard-source"
+py -3 server.py
+
 Open http://127.0.0.1:4173 in your browser. If prompted, create the local admin account.
-Press Ctrl+C in the terminal to stop the server.
+Keep the terminal open while using the dashboard. Press Ctrl+C to stop the server.
 
 PUBLIC COPY
 Customer names and address area/zone fields in analysis-import/customers.csv are anonymized. City values are retained for Q3. Local SQLite databases are generated when the dashboard starts.
