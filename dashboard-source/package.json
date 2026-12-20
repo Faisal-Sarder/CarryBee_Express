@@ -1,0 +1,1 @@
+{"name":"carrybee-operations","version":"1.0.0","private":true,"description":"CarryBee Express operations dashboard and order management","scripts":{"start":"python3 server.py"}}

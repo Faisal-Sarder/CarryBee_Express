@@ -1,0 +1,12 @@
+\set ON_ERROR_STOP on
+BEGIN;
+TRUNCATE TABLE order_logs, orders, delivery_men, customers;
+\copy customers(id,name,address) FROM 'analysis-import/customers.csv' WITH (FORMAT csv, HEADER true, NULL '\N', ENCODING 'UTF8')
+\copy delivery_men(id,name,working_area,joining_date) FROM 'analysis-import/delivery_men.csv' WITH (FORMAT csv, HEADER true, NULL '\N', ENCODING 'UTF8')
+\copy orders(order_id,order_status,customer_id,delivery_man_id,pickup_city,delivery_city,order_pickup_date,order_delivery_date) FROM 'analysis-import/orders.csv' WITH (FORMAT csv, HEADER true, NULL '\N', ENCODING 'UTF8')
+\copy order_logs(id,order_id,current_status,description,city,log_creation_time,log_update_time) FROM 'analysis-import/order_logs.csv' WITH (FORMAT csv, HEADER true, NULL '\N', ENCODING 'UTF8')
+COMMIT;
+SELECT 'customers' AS dataset, COUNT(*) AS rows FROM customers
+UNION ALL SELECT 'delivery_men', COUNT(*) FROM delivery_men
+UNION ALL SELECT 'orders', COUNT(*) FROM orders
+UNION ALL SELECT 'order_logs', COUNT(*) FROM order_logs;

@@ -1,0 +1,112 @@
+order_id,city_change_reason,final_status,aging_hours,sla_breached
+4000004,Customer Requested Address Change,Return,46.21,t
+4000009,Customer Provided wrong address,Delivery,17.12,f
+4000017,Customer Provided wrong address,Delivery,42.52,t
+4000021,Customer Requested Address Change,Delivery,36.07,t
+4000023,Customer Provided wrong address,Delivery,21.72,t
+4000034,border area,Delivery,16.92,f
+4000039,Customer Provided wrong address,Lost,35.27,t
+4000045,Customer Provided wrong address,Delivery,20.83,f
+4000050,Customer Provided wrong address,Delivery,21.62,f
+4000057,unknown,Delivery,26.98,t
+4000059,Customer Requested Address Change,Delivery,38.48,t
+4000071,Customer Requested Address Change,Return,47.23,t
+4000083,Customer Requested Address Change,Delivery,26.42,f
+4000086,Customer Provided wrong address,Delivery,40.59,t
+4000092,Customer Requested Address Change,Delivery,18.56,t
+4000107,Customer Provided wrong address,Delivery,13.16,f
+4000111,border area,Delivery,37.58,t
+4000112,Customer Requested Address Change,Lost,24.32,f
+4000113,Customer Provided wrong address,Lost,44.87,t
+4000115,Customer Provided wrong address,Delivery,16.16,t
+4000116,Customer Requested Address Change,Lost,26.12,f
+4000128,Customer Requested Address Change,Return,18.58,t
+4000129,border area,Delivery,27.18,t
+4000134,Customer Provided wrong address,Delivery,35.44,t
+4000139,Customer Provided wrong address,Delivery,23.18,f
+4000140,Customer Provided wrong address,Return,11.61,f
+4000149,Customer Requested Address Change,Return,17.30,t
+4000161,Customer Provided wrong address,Delivery,26.57,f
+4000162,border area,Delivery,24.58,f
+4000185,Customer Provided wrong address,Delivery,23.54,f
+4000187,unknown,Delivery,25.47,f
+4000204,border area,Return,33.30,t
+4000207,Customer Provided wrong address,Delivery,41.83,t
+4000217,Customer Provided wrong address,Delivery,19.39,t
+4000223,Customer Requested Address Change,Return,22.59,t
+4000227,Customer Requested Address Change,Delivery,20.52,t
+4000236,unknown,Delivery,54.26,t
+4000241,Customer Provided wrong address,Return,11.21,f
+4000246,border area,Return,20.59,t
+4000249,Customer Provided wrong address,Delivery,50.46,t
+4000261,Customer Provided wrong address,Delivery,32.65,t
+4000279,Customer Provided wrong address,Delivery,33.18,t
+4000283,border area,Delivery,26.33,f
+4000289,Customer Requested Address Change,Delivery,19.81,t
+4000290,Customer Provided wrong address,Return,54.70,t
+4000300,Customer Requested Address Change,Delivery,11.12,f
+4000305,Customer Provided wrong address,Return,20.73,f
+4000315,Customer Requested Address Change,Return,18.35,t
+4000326,border area,Return,28.43,t
+4000333,Customer Requested Address Change,Return,34.48,t
+4000342,border area,Delivery,18.26,f
+4000343,Customer Provided wrong address,Delivery,13.50,f
+4000344,border area,Delivery,20.40,t
+4000350,Customer Provided wrong address,Delivery,18.04,f
+4000356,Customer Provided wrong address,Delivery,42.49,t
+4000382,Customer Provided wrong address,Delivery,22.07,f
+4000383,Customer Requested Address Change,Delivery,15.99,t
+4000384,border area,Delivery,52.07,t
+4000393,unknown,Delivery,16.00,f
+4000395,Customer Requested Address Change,Delivery,28.40,t
+4000396,Customer Requested Address Change,Return,13.32,f
+4000409,Customer Requested Address Change,Delivery,15.36,t
+4000411,Customer Provided wrong address,Lost,27.90,t
+4000415,Customer Requested Address Change,Delivery,12.24,f
+4000423,Customer Requested Address Change,Delivery,22.35,f
+4000436,unknown,Return,21.09,t
+4000437,Customer Provided wrong address,Delivery,20.32,f
+4000442,Customer Requested Address Change,Delivery,19.69,t
+4000447,Customer Requested Address Change,Delivery,21.21,f
+4000459,Customer Requested Address Change,Delivery,26.20,f
+4000471,border area,Delivery,13.90,f
+4000472,unknown,Delivery,13.50,f
+4000476,Customer Provided wrong address,Delivery,35.05,t
+4000480,border area,Delivery,31.99,t
+4000487,Customer Requested Address Change,Lost,15.59,t
+4000500,Customer Requested Address Change,Return,24.53,f
+4000501,Customer Provided wrong address,Delivery,48.24,t
+4000503,Customer Provided wrong address,Return,35.61,t
+4000511,border area,Delivery,16.24,t
+4000512,Customer Provided wrong address,Delivery,22.60,t
+4000517,Customer Provided wrong address,Delivery,52.30,t
+4000526,unknown,Return,15.40,f
+4000527,Customer Requested Address Change,Delivery,18.04,t
+4000539,Customer Provided wrong address,Lost,42.88,t
+4000550,Customer Provided wrong address,Delivery,20.22,f
+4000557,border area,Delivery,23.66,t
+4000561,Customer Provided wrong address,Delivery,26.97,t
+4000575,border area,Delivery,41.61,t
+4000577,border area,Delivery,16.00,f
+4000586,Customer Provided wrong address,Return,9.10,f
+4000589,Customer Requested Address Change,Return,27.40,f
+4000601,Customer Requested Address Change,Delivery,18.60,t
+4000602,Customer Provided wrong address,Lost,11.67,f
+4000611,Customer Requested Address Change,Delivery,21.60,t
+4000613,Customer Provided wrong address,Return,14.78,f
+4000615,Customer Requested Address Change,Return,52.43,t
+4000617,unknown,Return,25.54,t
+4000622,unknown,Delivery,20.46,f
+4000627,Customer Provided wrong address,Delivery,17.70,t
+4000650,Customer Provided wrong address,Delivery,41.62,t
+4000652,Customer Requested Address Change,Return,28.39,t
+4000656,Customer Provided wrong address,Delivery,40.77,t
+4000659,Customer Provided wrong address,Delivery,27.65,t
+4000667,Customer Provided wrong address,Delivery,10.32,f
+4000672,Customer Requested Address Change,Return,27.63,t
+4000674,Customer Requested Address Change,Delivery,11.55,f
+4000676,unknown,Delivery,15.59,t
+4000678,Customer Requested Address Change,Delivery,17.51,f
+4000681,Customer Provided wrong address,Delivery,20.00,t
+4000682,Customer Provided wrong address,Lost,41.12,t
+4000700,Customer Provided wrong address,Delivery,24.74,f
