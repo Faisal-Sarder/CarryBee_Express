@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CarryBee Express | Operations Dashboard</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/public-view.css">
+<script src="/dashboard.js" defer></script>
+<script src="/public-view.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<aside class="rail" aria-label="Dashboard navigation">
+<div class="railbrand"><div class="brandmark"><img src="/assets/bee-mascot.png" alt="CarryBee Express"></div><strong class="brandword">CarryBee Express</strong></div>
+<nav id="sideNav"></nav>
+</aside>
+<main>
+<header class="topbar"><nav id="topNav" aria-label="Dashboard sections"></nav><span class="public-badge">Public dashboard</span></header>
+<section class="pagehead"><div><h1 id="pageTitle">CarryBee Express Operations</h1><p id="pageSub" class="muted">Delivery and SLA overview</p></div>
+<div class="headfilters">
+<label>From <input type="date" id="dateFrom"></label>
+<label>To <input type="date" id="dateTo"></label>
+<label>City <select id="cityFilter"><option value="all">All delivery cities</option></select></label>
+<button id="resetFilters" type="button">Reset</button>
+</div></section>
+<section id="content" class="content" aria-live="polite"></section>
+</main>
+</div>
+</body>
+</html>
