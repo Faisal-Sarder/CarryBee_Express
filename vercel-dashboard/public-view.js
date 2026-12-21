@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sections=[['Dashboard','grid'],['Deliveries','file'],['Teams','team'],['Analytics','chart'],['Activity','chat'],['Calendar','calendar'],['Cities','pin']];
-let page='Dashboard',summary={cities:[],riders:[],activity:[]},cities=[],cityFilter='all',dateFrom='',dateTo='',pageIndex=0;
+let page='Dashboard',summary={cities:[],riders:[],activity:[]},cities=[],cityFilter='all',dateFrom='',dateTo='',pageIndex=0,riderQuery='';
 const sum=(a,k)=>a.reduce((n,x)=>n+(Number(x[k])||0),0);
 const pct=(a,b)=>b?(100*a/b).toFixed(1)+'%':'0.0%';
 const inRange=x=>(!dateFrom||x.day>=dateFrom)&&(!dateTo||x.day<=dateTo)&&(cityFilter==='all'||x.city===cityFilter);
@@ -24,7 +24,7 @@ function secondary(){
   rows=[...cities].sort((a,b)=>b.n-a.n).map(c=>[c.city,c.n,c.d,c.r,c.l,pct(c.d,c.n),c.b]);
  }else if(page==='Teams'){
   heading='Rider performance';headers=['Rider','Area','Orders','Delivered','Returned','Return rate'];
-  rows=riderSummary().sort((a,b)=>b.d-a.d).map(r=>[r.name,r.working_area,r.n,r.d,r.r,pct(r.r,r.n)]);
+  rows=riderSummary().filter(r=>!riderQuery||r.name===riderQuery).sort((a,b)=>b.d-a.d).map(r=>[r.name,r.working_area,r.n,r.d,r.r,pct(r.r,r.n)]);
  }else if(page==='Activity'){
   heading='Order activity by day';headers=['Log date','City','Status','Events'];
   rows=summary.activity.filter(inRange).sort((a,b)=>b.day.localeCompare(a.day)).map(x=>[x.day,x.city,x.status,x.n]);
@@ -40,10 +40,10 @@ function secondary(){
   rows=[...list].sort((a,b)=>b.day.localeCompare(a.day)).map(x=>[x.day,x.city,x.n,x.d,x.r,x.l,x.b,x.n?(x.h/x.n).toFixed(1):'—']);
  }
  const pages=Math.max(1,Math.ceil(rows.length/40));pageIndex=Math.min(pageIndex,pages-1);
- $('#content').innerHTML='<article class="public-view-card"><h2>'+heading+'</h2>'+table(headers,rows.slice(pageIndex*40,(pageIndex+1)*40))+
+ $('#content').innerHTML='<article class="public-view-card"><h2>'+heading+'</h2>'+(page==='Teams'&&riderQuery?'<button data-clear-rider>Clear rider filter</button>':'')+table(headers,rows.slice(pageIndex*40,(pageIndex+1)*40))+
  '<div class="pager"><button id="prevPage" '+(pageIndex===0?'disabled':'')+'>Previous</button><span>Page '+(pageIndex+1)+' of '+pages+'</span><button id="nextPage" '+(pageIndex===pages-1?'disabled':'')+'>Next</button></div></article>';
 }
-function render(){updateCities();nav();$('#pageTitle').textContent=page==='Dashboard'?'CarryBee Express Operations':page;$('#pageSub').textContent='Delivery and SLA overview · '+sum(scoped(),'n')+' orders';if(page==='Dashboard')dashboard();else secondary()}
+function render(){updateCities();nav();window.refreshToolbar?.();$('#pageTitle').textContent=page==='Dashboard'?'Welcome back, Faisal':page;$('#pageSub').textContent='Delivery and SLA overview · '+sum(scoped(),'n')+' orders';if(page==='Dashboard')dashboard();else secondary()}
 function bindFilters(){
  $('#dateFrom').value=dateFrom;$('#dateTo').value=dateTo;
  $('#cityFilter').innerHTML='<option value="all">All delivery cities</option>'+[...new Set(summary.cities.map(o=>o.city))].sort().map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');
@@ -53,7 +53,8 @@ function bindFilters(){
  $('#resetFilters').onclick=()=>{const days=summary.cities.map(o=>o.day).sort();dateFrom=days[0];dateTo=days.at(-1);cityFilter='all';pageIndex=0;$('#dateFrom').value=dateFrom;$('#dateTo').value=dateTo;$('#cityFilter').value='all';render()};
 }
 document.addEventListener('click',e=>{
- const b=e.target.closest('[data-page]');if(b&&sections.some(([n])=>n===b.dataset.page)){page=b.dataset.page;pageIndex=0;render();window.scrollTo(0,0)}
+ const b=e.target.closest('[data-page]');if(b&&sections.some(([n])=>n===b.dataset.page)){page=b.dataset.page;riderQuery='';pageIndex=0;render();window.scrollTo(0,0)}
+ if(e.target.closest('[data-clear-rider]')){riderQuery='';pageIndex=0;secondary()}
  if(e.target.id==='prevPage'){pageIndex=Math.max(0,pageIndex-1);secondary()}
  if(e.target.id==='nextPage'){pageIndex++;secondary()}
 });
