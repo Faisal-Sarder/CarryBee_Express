@@ -15,6 +15,9 @@ PostgreSQL 16.11 verification: 700 orders, 4,052 order logs, 180 customers, 48 d
 DASHBOARD ACCESS
 Public Looker Studio report:
 https://datastudio.google.com/reporting/48375009-8a22-4b92-a11c-efbc0f80a337/page/1taFG
+
+Live dashboard (Vercel):
+https://carrybee-express-dashboard.vercel.app/
 Public report reviewed on 19 December 2026. It includes total orders (700), delivered (473), returned (188), other (39), delivery success rate (67.6%), SLA breaches (282), breach rate (40.29%), City Performance, Rider Performance and Order status mix.
 
 SCREENSHOT NOTE
