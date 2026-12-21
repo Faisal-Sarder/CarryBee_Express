@@ -44,3 +44,13 @@
  .public-shell #content .rider-item{grid-template-columns:30px minmax(0,1fr) 64px 64px!important}
  .public-shell #content .rider-list{grid-auto-rows:minmax(30px,1fr)!important}
 }
+.date-control .range-pill .date-chevron{width:15px;height:15px;flex:0 0 15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.date-control[open] .date-chevron{transform:rotate(180deg)}
+.settings-card{max-width:640px}
+.settings-card p{color:#58645e}
+.settings-card form,.settings-card label{display:grid;gap:12px}
+.settings-card label{font-weight:700;gap:6px}
+.settings-card select{max-width:320px}
+.settings-actions{display:flex;gap:8px;flex-wrap:wrap}
+.settings-actions button{border:1px solid #d5dfda;background:white;color:#292d29;border-radius:14px;padding:10px 14px;cursor:pointer;font:700 13px Manrope,system-ui,sans-serif}
+.settings-actions button[type=submit]{background:#292d29;color:white}
