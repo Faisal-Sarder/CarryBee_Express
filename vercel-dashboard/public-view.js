@@ -14,6 +14,7 @@ function riderSummary(){return grouped(summary.riders.filter(inRange),'name',met
 function updateCities(){cities=grouped(scoped(),'city',metrics,x=>({city:x.city,orders:0,delivered:0})).map(x=>({...x,orders:x.n,delivered:x.d}))}
 function nav(){
  $('#topNav').innerHTML=sections.map(([n])=>'<button class="navtab '+(n===page?'active':'')+'" data-page="'+n+'">'+n+'</button>').join('');
+ $('#sideUtilities').innerHTML='<button type="button" data-reset-dashboard title="Reset dashboard filters" aria-label="Reset dashboard filters">'+icon('settings')+'<span>Reset filters</span></button>';
  $('#sideNav').innerHTML=sections.map(([n,i])=>'<button aria-label="'+n+'" title="'+n+'" class="'+(n===page?'active':'')+'" data-page="'+n+'">'+icon(i)+'<span>'+n+'</span></button>').join('');
 }
 function table(headers,rows){return '<div class="public-table-wrap"><table class="public-table"><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}

@@ -28,6 +28,7 @@ results.addEventListener('click',e=>{
  pageIndex=0;search.value='';closeSearch();render();
 });
 document.addEventListener('click',e=>{
+ if(e.target.closest('[data-reset-dashboard]')){if(dateFrom&&dateTo){$('#resetFilters').click();page='Dashboard';render()}}
  if(!e.target.closest('.search-control'))closeSearch();
  document.querySelectorAll('.public-shell details[open]').forEach(d=>{if(!d.contains(e.target))d.open=false});
 });

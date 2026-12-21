@@ -8,37 +8,39 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
-<link rel="stylesheet" href="/public-view.css">
+<link rel="stylesheet" href="/public-view.css?v=3">
 <script src="/dashboard.js?v=2" defer></script>
-<script src="/public-view.js?v=2" defer></script>
-<script src="/toolbar.js?v=2" defer></script>
+<script src="/public-view.js?v=3" defer></script>
+<script src="/toolbar.js?v=3" defer></script>
 </head>
 <body>
 <div class="shell public-shell">
 <aside class="rail" aria-label="Dashboard navigation">
 <div class="railbrand"><div class="brandmark"><img src="/assets/bee-mascot.png" alt="CarryBee Express"></div><strong class="brandword">CarryBee Express</strong></div>
 <nav id="sideNav" aria-label="Dashboard sections"></nav>
+<nav class="railutilities" id="sideUtilities" aria-label="Dashboard controls"></nav>
 </aside>
 <main>
 <header class="topbar">
 <nav id="topNav" aria-label="Dashboard sections"></nav>
-<div class="public-tools">
+<div class="tools">
 <div class="search-control">
-<label class="search-box" for="dashboardSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="dashboardSearch" type="search" placeholder="Search here..." autocomplete="off"></label>
+<label class="global-search" for="dashboardSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="dashboardSearch" type="search" placeholder="Search here..." autocomplete="off"></label>
 <div class="tool-popover search-results" id="searchResults" hidden></div>
 </div>
-<button class="tool-circle" data-page="Calendar" aria-label="Open delivery calendar" title="Delivery calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg></button>
-<details class="tool-details"><summary class="tool-circle" aria-label="SLA summary" title="SLA summary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9M10 21h4"/></svg></summary>
+<button class="iconbtn" data-page="Deliveries" aria-label="Explore deliveries" title="Explore deliveries">＋</button>
+<button class="iconbtn" data-page="Calendar" aria-label="Open delivery calendar" title="Delivery calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg></button>
+<details class="tool-details"><summary class="iconbtn" aria-label="SLA summary" title="SLA summary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9M10 21h4"/></svg></summary>
 <div class="tool-popover"><b>SLA summary</b><p id="slaSummary">Loading summary</p></div></details>
-<details class="tool-details"><summary class="profile-mark" aria-label="Dashboard information">F</summary><div class="tool-popover"><b>CarryBee Express</b><p>Public operations dashboard</p></div></details>
+<details class="tool-details"><summary class="profile-button" aria-label="Dashboard information">F</summary><div class="tool-popover"><b>CarryBee Express</b><p>Public operations dashboard</p></div></details>
 </div>
 </header>
 <section class="pagehead">
 <div><h1 id="pageTitle">Welcome back, Faisal</h1><p class="muted" id="pageSub"></p></div>
 <div class="headfilters">
-<details class="date-control"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span id="dateLabel">Date range</span><span class="chevron">⌄</span></summary>
+<details class="date-control"><summary class="range-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span id="dateLabel">Date range</span><span class="chevron">⌄</span></summary>
 <div class="tool-popover date-popover"><b>Delivery date range</b><label>From <input type="date" id="dateFrom"></label><label>To <input type="date" id="dateTo"></label><div><button id="resetFilters" type="button">Reset filters</button><button id="applyDates" type="button">Done</button></div></div></details>
-<label class="city-control"><span class="sr-only">Delivery city</span><select id="cityFilter"><option value="all">All delivery cities</option></select></label>
+<label class="city-control"><span class="sr-only">Delivery city</span><select class="select" id="cityFilter"><option value="all">All delivery cities</option></select></label>
 </div>
 </section>
 <section id="content" class="content" aria-live="polite"></section>
